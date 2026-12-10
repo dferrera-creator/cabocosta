@@ -1,0 +1,584 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Luxury Stays in Los Cabos — Cabo Costa</title>
+<meta name="description" content="Book direct at Cabo Costa — luxury residences in Cabo San Lucas with best price guarantee, flexible cancellation, and exclusive perks." />
+<meta property="og:title" content="Luxury Stays in Los Cabos — Cabo Costa" />
+<meta property="og:description" content="Book direct at Cabo Costa — luxury residences in Cabo San Lucas with best price guarantee, flexible cancellation, and exclusive perks." />
+<meta property="og:type" content="website" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Inter+Tight:wght@400;500;600&display=swap" rel="stylesheet" />
+<style>
+  :root {
+    --color-sand:       #C9A24B;
+    --color-sand-light: #E2C98A;
+    --color-sand-dark:  #A07B2E;
+    --color-obsidian:   #0D0D0D;
+    --color-driftwood:  #F5F0E8;
+    --color-stone:      #3A3229;
+    --color-fog:        #8A8070;
+    --bg:           var(--color-driftwood);
+    --bg-inset:     #EDE8DF;
+    --fg:           var(--color-stone);
+    --fg-muted:     var(--color-fog);
+    --accent:       var(--color-sand);
+    --surface:      #FFFFFF;
+    --border:       rgba(58,50,41,0.12);
+    --font-display: 'Cormorant Garamond', Georgia, serif;
+    --font-body:    'Inter Tight', system-ui, sans-serif;
+    --header-height: 72px;
+    --container-max: 1280px;
+    --radius-sm: 4px;
+    --radius-md: 8px;
+    --shadow-sm: 0 1px 3px rgba(13,13,13,0.08);
+    --shadow-md: 0 4px 16px rgba(13,13,13,0.10);
+    --duration-base: 360ms;
+    --ease-brand: cubic-bezier(0.22,0.61,0.36,1);
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #111009;
+      --bg-inset: #1A1710;
+      --fg: #EDE8DF;
+      --fg-muted: #A09880;
+      --surface: #1F1C14;
+      --border: rgba(237,232,223,0.10);
+    }
+  }
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  html { font-family: var(--font-body); font-size: 16px; scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+  body { background: var(--bg); color: var(--fg); min-height: 100vh; line-height: 1.6; }
+  h1,h2,h3 { font-family: var(--font-display); font-weight: 400; line-height: 1.15; }
+  a { text-decoration: none; }
+  .container { width: 100%; max-width: var(--container-max); margin-inline: auto; padding-inline: clamp(1rem,5vw,4rem); }
+
+  /* ── Header ── */
+  header {
+    position: fixed; inset: 0 0 auto 0; z-index: 50;
+    transition: background var(--duration-base) var(--ease-brand),
+                box-shadow var(--duration-base) var(--ease-brand);
+    background: linear-gradient(to bottom, rgba(13,13,13,0.6), transparent);
+  }
+  header.scrolled {
+    background: var(--bg);
+    box-shadow: var(--shadow-sm);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+  }
+  .header-inner { display: flex; align-items: center; height: var(--header-height); }
+  .logo { font-family: var(--font-display); font-size: 1.25rem; letter-spacing: 0.06em; color: #fff; margin-right: auto; transition: color var(--duration-base); }
+  header.scrolled .logo { color: var(--fg); }
+  nav.desktop { display: none; align-items: center; gap: 2rem; margin-right: 2rem; }
+  @media(min-width:768px){ nav.desktop { display: flex; } }
+  nav.desktop a { font-size: 0.875rem; letter-spacing: 0.04em; color: rgba(255,255,255,0.85); transition: color 200ms; }
+  nav.desktop a:hover { color: var(--accent); }
+  header.scrolled nav.desktop a { color: var(--fg); }
+  .lang-btn { display: none; font-size: 0.75rem; letter-spacing: 0.1em; text-transform: uppercase; color: rgba(255,255,255,0.7); margin-right: 1.5rem; transition: color 200ms; }
+  .lang-btn:hover { color: var(--accent); }
+  header.scrolled .lang-btn { color: var(--fg-muted); }
+  @media(min-width:768px){ .lang-btn { display: block; } }
+  .btn { display: inline-flex; align-items: center; gap: 0.4rem; padding: 0.6rem 1.25rem; border-radius: var(--radius-sm); font-family: var(--font-body); font-size: 0.875rem; font-weight: 500; letter-spacing: 0.03em; cursor: pointer; border: none; transition: background 200ms, color 200ms, opacity 200ms; }
+  .btn-primary { background: var(--accent); color: var(--color-obsidian); }
+  .btn-primary:hover { background: var(--color-sand-dark); color: #fff; }
+  .btn-primary:disabled { opacity: 0.45; cursor: not-allowed; }
+  .btn-sm { padding: 0.45rem 0.9rem; font-size: 0.8125rem; }
+  .btn-md { padding: 0.65rem 1.4rem; }
+  .cta-mobile { display: none; }
+  @media(min-width:768px){ .cta-mobile { display: none; } .cta-desktop { display: inline-flex; } }
+  .cta-desktop { display: none; }
+  @media(min-width:768px){ .cta-desktop { display: inline-flex; } }
+  .hamburger { display: flex; align-items: center; color: #fff; background: none; border: none; cursor: pointer; margin-left: 0.75rem; padding: 4px; }
+  header.scrolled .hamburger { color: var(--fg); }
+  @media(min-width:768px){ .hamburger { display: none; } }
+  .mobile-nav { display: none; border-top: 1px solid var(--border); background: var(--bg); padding: 1.5rem 0; }
+  .mobile-nav.open { display: block; }
+  .mobile-nav .container { display: flex; flex-direction: column; gap: 1rem; }
+  .mobile-nav a { font-size: 1rem; padding: 0.25rem 0; border-bottom: 1px solid var(--border); color: var(--fg); transition: color 200ms; }
+  .mobile-nav a:hover { color: var(--accent); }
+  .mobile-nav .lang-link { font-size: 0.875rem; color: var(--fg-muted); text-transform: uppercase; letter-spacing: 0.1em; margin-top: 0.5rem; }
+  .mobile-nav .btn { width: 100%; justify-content: center; }
+
+  /* ── Hero ── */
+  .hero { min-height: 90svh; display: flex; align-items: flex-end; background: var(--color-obsidian); position: relative; overflow: hidden; }
+  .hero-bg {
+    position: absolute; inset: 0;
+    background: linear-gradient(135deg, #1a1208 0%, #0d0d0d 40%, #1a0f07 100%);
+  }
+  .hero-pattern {
+    position: absolute; inset: 0; opacity: 0.04;
+    background-image: radial-gradient(circle at 1px 1px, rgba(201,162,75,0.8) 1px, transparent 0);
+    background-size: 32px 32px;
+  }
+  .hero-glow {
+    position: absolute; top: 20%; right: 10%; width: 500px; height: 500px; border-radius: 50%;
+    background: radial-gradient(circle, rgba(201,162,75,0.08) 0%, transparent 70%);
+    pointer-events: none;
+  }
+  .hero-content { position: relative; z-index: 1; padding-bottom: 6rem; }
+  .hero-eyebrow { font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.18em; color: var(--accent); margin-bottom: 1rem; }
+  .hero-title { font-family: var(--font-display); font-size: clamp(2.5rem,7vw,4.5rem); font-weight: 300; color: #fff; margin-bottom: 1.5rem; line-height: 1.1; }
+  .hero-sub { font-size: 1.125rem; max-width: 36rem; margin-bottom: 2rem; color: rgba(255,255,255,0.7); }
+  .hero-ctas { display: flex; gap: 1rem; flex-wrap: wrap; }
+  .btn-ghost { background: transparent; color: rgba(255,255,255,0.85); border: 1px solid rgba(255,255,255,0.25); }
+  .btn-ghost:hover { border-color: var(--accent); color: var(--accent); }
+
+  /* ── Sections ── */
+  .section { padding: 6rem 0; }
+  .section-inset { background: var(--bg-inset); }
+  .section-dark { background: var(--color-obsidian); }
+  .eyebrow { font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.12em; color: var(--accent); margin-bottom: 0.75rem; }
+  .section-title { font-family: var(--font-display); font-size: clamp(1.75rem,4vw,2.5rem); margin-bottom: 1rem; }
+  .section-lead { color: var(--fg-muted); max-width: 36rem; }
+
+  /* Stays grid */
+  .stays-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px,1fr)); gap: 1.5rem; margin-top: 3rem; }
+  .stay-card { border-radius: var(--radius-md); overflow: hidden; border: 1px solid var(--border); background: var(--surface); box-shadow: var(--shadow-sm); transition: box-shadow var(--duration-base) var(--ease-brand), transform var(--duration-base) var(--ease-brand); }
+  .stay-card:hover { box-shadow: var(--shadow-md); transform: translateY(-3px); }
+  .stay-img { height: 220px; background: linear-gradient(135deg, #2a1f10, #1a150a); display: flex; align-items: center; justify-content: center; }
+  .stay-img-label { font-family: var(--font-display); font-size: 1.5rem; color: rgba(201,162,75,0.4); letter-spacing: 0.06em; }
+  .stay-body { padding: 1.25rem; }
+  .stay-name { font-family: var(--font-display); font-size: 1.25rem; margin-bottom: 0.4rem; }
+  .stay-meta { font-size: 0.8125rem; color: var(--fg-muted); margin-bottom: 1rem; }
+  .stay-price { font-size: 0.875rem; font-weight: 500; color: var(--accent); }
+
+  /* Amenities */
+  .amenities-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px,1fr)); gap: 1rem; margin-top: 3rem; }
+  .amenity { display: flex; flex-direction: column; align-items: flex-start; gap: 0.75rem; padding: 1.5rem; border-radius: var(--radius-md); background: var(--surface); border: 1px solid var(--border); }
+  .amenity-icon { width: 40px; height: 40px; border-radius: 50%; background: rgba(201,162,75,0.12); display: flex; align-items: center; justify-content: center; color: var(--accent); }
+  .amenity-name { font-size: 0.875rem; font-weight: 500; }
+
+  /* Location */
+  .location-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 3rem; margin-top: 3rem; align-items: start; }
+  @media(max-width:768px){ .location-grid { grid-template-columns: 1fr; } }
+  .map-placeholder { height: 320px; border-radius: var(--radius-md); background: linear-gradient(135deg, #1a1a1a, #2a2a2a); display: flex; align-items: center; justify-content: center; border: 1px solid var(--border); }
+  .map-placeholder span { font-family: var(--font-display); font-size: 1.25rem; color: rgba(201,162,75,0.3); }
+  .drive-times { display: flex; flex-direction: column; gap: 1rem; }
+  .drive-item { display: flex; justify-content: space-between; align-items: center; padding: 0.875rem 1rem; border-radius: var(--radius-sm); background: var(--surface); border: 1px solid var(--border); font-size: 0.875rem; }
+  .drive-label { color: var(--fg); }
+  .drive-time { font-weight: 500; color: var(--accent); }
+
+  /* FAQ */
+  .faq-list { margin-top: 3rem; display: flex; flex-direction: column; gap: 0; border-top: 1px solid var(--border); }
+  .faq-item { border-bottom: 1px solid var(--border); }
+  .faq-q { display: flex; justify-content: space-between; align-items: center; width: 100%; padding: 1.25rem 0; background: none; border: none; text-align: left; cursor: pointer; font-family: var(--font-body); font-size: 0.9375rem; font-weight: 500; color: var(--fg); gap: 1rem; }
+  .faq-q:hover { color: var(--accent); }
+  .faq-icon { flex-shrink: 0; color: var(--accent); transition: transform 300ms; }
+  .faq-item.open .faq-icon { transform: rotate(45deg); }
+  .faq-a { display: none; padding: 0 0 1.25rem; font-size: 0.9375rem; color: var(--fg-muted); line-height: 1.7; }
+  .faq-item.open .faq-a { display: block; }
+
+  /* ── Booking bar ── */
+  .booking-bar { position: sticky; bottom: 0; z-index: 40; background: var(--surface); border-top: 1px solid var(--border); box-shadow: 0 -4px 24px rgba(13,13,13,0.08); }
+  .booking-inner { display: flex; flex-wrap: wrap; align-items: center; gap: 0.75rem; padding: 0.75rem 0; }
+  .booking-field { display: flex; flex-direction: column; min-width: 110px; flex: 1; }
+  .booking-label { font-size: 0.625rem; text-transform: uppercase; letter-spacing: 0.1em; color: var(--fg-muted); margin-bottom: 2px; }
+  .booking-field input, .booking-field select { font-family: var(--font-body); font-size: 0.875rem; background: transparent; border: none; color: var(--fg); outline: none; cursor: pointer; padding: 0; min-width: 0; }
+  .divider { width: 1px; height: 2rem; background: var(--border); display: none; }
+  @media(min-width:640px){ .divider { display: block; } }
+  .guest-ctrl { display: flex; align-items: center; gap: 0.5rem; font-size: 0.875rem; }
+  .guest-btn { width: 24px; height: 24px; border-radius: 50%; border: 1px solid var(--border); background: none; color: var(--fg); cursor: pointer; display: flex; align-items: center; justify-content: center; font-size: 1rem; transition: border-color 200ms; }
+  .guest-btn:hover { border-color: var(--accent); }
+
+  /* ── Footer ── */
+  footer { background: var(--color-obsidian); color: #EDE8DF; }
+  .footer-cta-bar { background: var(--accent); }
+  .footer-cta-inner { padding: 1.25rem 0; display: flex; flex-direction: column; gap: 0.75rem; }
+  @media(min-width:640px){ .footer-cta-inner { flex-direction: row; align-items: center; gap: 1.5rem; } }
+  .footer-cta-text { font-family: var(--font-display); font-size: 1.25rem; color: var(--color-obsidian); }
+  .footer-cta-btn { display: inline-flex; align-items: center; gap: 0.5rem; padding: 0.625rem 1.25rem; border-radius: var(--radius-sm); background: var(--color-obsidian); color: #EDE8DF; font-size: 0.875rem; font-weight: 500; margin-left: auto; transition: opacity 200ms; }
+  .footer-cta-btn:hover { opacity: 0.85; }
+  .footer-grid { padding: 4rem 0; display: grid; grid-template-columns: 1fr; gap: 3rem; }
+  @media(min-width:768px){ .footer-grid { grid-template-columns: repeat(3,1fr); } }
+  .footer-brand { font-family: var(--font-display); font-size: 1.5rem; letter-spacing: 0.06em; color: var(--accent); margin-bottom: 1rem; }
+  .footer-desc { font-size: 0.875rem; line-height: 1.65; color: rgba(237,232,223,0.65); margin-bottom: 1.5rem; }
+  .wa-btn { display: inline-flex; align-items: center; gap: 0.5rem; padding: 0.5rem 1rem; border-radius: var(--radius-sm); background: #25D366; color: #fff; font-size: 0.875rem; font-weight: 500; transition: opacity 200ms; }
+  .wa-btn:hover { opacity: 0.9; }
+  .footer-col-label { font-size: 0.75rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--accent); margin-bottom: 1.25rem; }
+  .footer-links { list-style: none; display: flex; flex-direction: column; gap: 0.75rem; }
+  .footer-links a { font-size: 0.875rem; color: rgba(237,232,223,0.65); transition: color 200ms; }
+  .footer-links a:hover { color: #fff; }
+  .footer-contact { display: flex; flex-direction: column; gap: 0.75rem; font-size: 0.875rem; color: rgba(237,232,223,0.65); }
+  .footer-contact a { color: var(--accent); transition: color 200ms; }
+  .footer-contact a:hover { color: #fff; }
+  .footer-bottom { border-top: 1px solid rgba(237,232,223,0.1); padding: 1.25rem 0; }
+  .footer-bottom-inner { display: flex; flex-direction: column; gap: 0.75rem; font-size: 0.75rem; color: rgba(237,232,223,0.4); }
+  @media(min-width:640px){ .footer-bottom-inner { flex-direction: row; align-items: center; } }
+  .footer-legal { display: flex; gap: 1rem; }
+  .footer-legal a { color: rgba(237,232,223,0.4); transition: color 200ms; }
+  .footer-legal a:hover { color: #fff; }
+
+  /* ── Utilities ── */
+  @media(prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+    html { scroll-behavior: auto; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ── Header ── -->
+<header id="site-header">
+  <div class="container header-inner">
+    <a href="#" class="logo">Cabo Costa</a>
+
+    <nav class="desktop" aria-label="Main navigation">
+      <a href="#stays">Stays</a>
+      <a href="#amenities">Amenities</a>
+      <a href="#location">Location</a>
+      <a href="#faq">FAQ</a>
+    </nav>
+
+    <a href="#" class="lang-btn">Español</a>
+
+    <a href="#book" class="btn btn-primary btn-sm cta-desktop">Book Now</a>
+
+    <button class="hamburger" id="hamburger" aria-label="Open menu">
+      <svg id="ham-icon" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <path d="M3 12h18M3 6h18M3 18h18" />
+      </svg>
+    </button>
+  </div>
+
+  <div class="mobile-nav" id="mobile-nav">
+    <div class="container">
+      <a href="#stays" class="mobile-link">Stays</a>
+      <a href="#amenities" class="mobile-link">Amenities</a>
+      <a href="#location" class="mobile-link">Location</a>
+      <a href="#faq" class="mobile-link">FAQ</a>
+      <a href="#" class="lang-link">Español</a>
+      <a href="#book" class="btn btn-primary">Book Now</a>
+    </div>
+  </div>
+</header>
+
+<!-- ── Hero ── -->
+<section class="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-pattern"></div>
+  <div class="hero-glow"></div>
+  <div class="container hero-content">
+    <p class="hero-eyebrow">Cabo San Lucas · Los Cabos, Mexico</p>
+    <h1 class="hero-title">Where the Coast<br />Becomes Home</h1>
+    <p class="hero-sub">Luxury residences managed by Del Mar Boutique. Book direct for the best rate, flexible cancellation, and a welcome package.</p>
+    <div class="hero-ctas">
+      <a href="#book" class="btn btn-primary btn-md">Check Availability</a>
+      <a href="#stays" class="btn btn-ghost btn-md">Explore Stays</a>
+    </div>
+  </div>
+</section>
+
+<!-- ── Stays ── -->
+<section id="stays" class="section">
+  <div class="container">
+    <p class="eyebrow">Our Stays</p>
+    <h2 class="section-title">Curated for Every Escape</h2>
+    <p class="section-lead">Each residence at Cabo Costa is designed for comfort, privacy, and unforgettable views of the Pacific.</p>
+
+    <div class="stays-grid">
+      <div class="stay-card">
+        <div class="stay-img"><span class="stay-img-label">Studio</span></div>
+        <div class="stay-body">
+          <div class="stay-name">Studio Suite</div>
+          <div class="stay-meta">1 bed · 1 bath · Up to 2 guests</div>
+          <div class="stay-price">From $180 / night</div>
+        </div>
+      </div>
+      <div class="stay-card">
+        <div class="stay-img"><span class="stay-img-label">1BR</span></div>
+        <div class="stay-body">
+          <div class="stay-name">One-Bedroom Residence</div>
+          <div class="stay-meta">1 bed · 1.5 baths · Up to 3 guests</div>
+          <div class="stay-price">From $250 / night</div>
+        </div>
+      </div>
+      <div class="stay-card">
+        <div class="stay-img"><span class="stay-img-label">2BR</span></div>
+        <div class="stay-body">
+          <div class="stay-name">Two-Bedroom Penthouse</div>
+          <div class="stay-meta">2 beds · 2 baths · Up to 5 guests</div>
+          <div class="stay-price">From $420 / night</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── Amenities ── -->
+<section id="amenities" class="section section-inset">
+  <div class="container">
+    <p class="eyebrow">Amenities</p>
+    <h2 class="section-title">Resort-Level Living</h2>
+    <p class="section-lead">Everything you need for a perfect Cabo stay — without the resort fees.</p>
+
+    <div class="amenities-grid">
+      <div class="amenity">
+        <div class="amenity-icon">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 17l1-10h16l1 10H3z"/><path d="M7 17v2m10-2v2"/><path d="M5 7V5a2 2 0 012-2h10a2 2 0 012 2v2"/></svg>
+        </div>
+        <div class="amenity-name">Infinity Pool</div>
+      </div>
+      <div class="amenity">
+        <div class="amenity-icon">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>
+        </div>
+        <div class="amenity-name">24/7 Concierge</div>
+      </div>
+      <div class="amenity">
+        <div class="amenity-icon">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"/><path d="M9 22V12h6v10"/></svg>
+        </div>
+        <div class="amenity-name">Fully Equipped Kitchen</div>
+      </div>
+      <div class="amenity">
+        <div class="amenity-icon">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M5 12.55a11 11 0 0114.08 0M1.42 9a16 16 0 0121.16 0M8.53 16.11a6 6 0 016.95 0M12 20h.01"/></svg>
+        </div>
+        <div class="amenity-name">High-Speed WiFi</div>
+      </div>
+      <div class="amenity">
+        <div class="amenity-icon">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></svg>
+        </div>
+        <div class="amenity-name">Smart TV</div>
+      </div>
+      <div class="amenity">
+        <div class="amenity-icon">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M17.5 19H9a7 7 0 110-14h8.5"/><path d="M12 5l7 7-7 7"/></svg>
+        </div>
+        <div class="amenity-name">Self Check-in</div>
+      </div>
+      <div class="amenity">
+        <div class="amenity-icon">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+        </div>
+        <div class="amenity-name">Ocean Views</div>
+      </div>
+      <div class="amenity">
+        <div class="amenity-icon">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 6h18M3 10h18M3 14h18M3 18h18"/></svg>
+        </div>
+        <div class="amenity-name">Gym & Spa Access</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── Location ── -->
+<section id="location" class="section">
+  <div class="container">
+    <p class="eyebrow">Location</p>
+    <h2 class="section-title">Prime Cabo San Lucas</h2>
+    <p class="section-lead">Perfectly positioned between the arch of El Arco and the marina — everything Cabo is minutes away.</p>
+
+    <div class="location-grid">
+      <div class="map-placeholder">
+        <span>Cabo San Lucas, BCS</span>
+      </div>
+      <div>
+        <div class="drive-times">
+          <div class="drive-item"><span class="drive-label">Los Cabos International Airport</span><span class="drive-time">35 min</span></div>
+          <div class="drive-item"><span class="drive-label">El Arco (The Arch)</span><span class="drive-time">8 min</span></div>
+          <div class="drive-item"><span class="drive-label">Cabo San Lucas Marina</span><span class="drive-time">5 min</span></div>
+          <div class="drive-item"><span class="drive-label">Medano Beach</span><span class="drive-time">6 min</span></div>
+          <div class="drive-item"><span class="drive-label">Puerto Paraíso Mall</span><span class="drive-time">4 min</span></div>
+          <div class="drive-item"><span class="drive-label">San José del Cabo</span><span class="drive-time">40 min</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── FAQ ── -->
+<section id="faq" class="section section-inset">
+  <div class="container">
+    <p class="eyebrow">FAQ</p>
+    <h2 class="section-title">Common Questions</h2>
+
+    <div class="faq-list">
+      <div class="faq-item">
+        <button class="faq-q">
+          What is the check-in and check-out time?
+          <svg class="faq-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12h14"/></svg>
+        </button>
+        <div class="faq-a">Check-in is at 3:00 PM and check-out is at 11:00 AM. Early check-in and late check-out may be available upon request.</div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q">
+          Is there a minimum stay?
+          <svg class="faq-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12h14"/></svg>
+        </button>
+        <div class="faq-a">Yes, our minimum stay is 2 nights. Longer minimum stays may apply during peak season and holidays.</div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q">
+          What is the cancellation policy?
+          <svg class="faq-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12h14"/></svg>
+        </button>
+        <div class="faq-a">We offer flexible cancellation — full refund if cancelled at least 7 days before check-in. Bookings made directly enjoy the most flexible terms.</div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q">
+          Are pets allowed?
+          <svg class="faq-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12h14"/></svg>
+        </button>
+        <div class="faq-a">Pets are not permitted at Cabo Costa residences to maintain a pristine experience for all guests.</div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q">
+          Why should I book directly instead of through Airbnb or VRBO?
+          <svg class="faq-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12h14"/></svg>
+        </button>
+        <div class="faq-a">Booking direct guarantees the best available rate, waives platform fees, includes a welcome package, and gives you direct access to our concierge team for a fully personalised experience.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── Booking bar ── -->
+<div class="booking-bar" id="book">
+  <div class="container">
+    <div class="booking-inner">
+      <div class="booking-field">
+        <span class="booking-label">Check-in</span>
+        <input type="date" id="checkin" aria-label="Check-in date" />
+      </div>
+      <div class="divider" aria-hidden="true"></div>
+      <div class="booking-field">
+        <span class="booking-label">Check-out</span>
+        <input type="date" id="checkout" aria-label="Check-out date" />
+      </div>
+      <div class="divider" aria-hidden="true"></div>
+      <div class="booking-field" style="min-width:auto;flex:0">
+        <span class="booking-label">Guests</span>
+        <div class="guest-ctrl">
+          <button class="guest-btn" id="guest-minus" aria-label="Remove guest">−</button>
+          <span id="guest-count">2</span>
+          <button class="guest-btn" id="guest-plus" aria-label="Add guest">+</button>
+        </div>
+      </div>
+      <button class="btn btn-primary btn-md" id="check-avail" disabled style="margin-left:auto;flex-shrink:0">
+        Check Availability
+      </button>
+    </div>
+  </div>
+</div>
+
+<!-- ── Footer ── -->
+<footer>
+  <div class="footer-cta-bar">
+    <div class="container footer-cta-inner">
+      <span class="footer-cta-text">Better rates. More perks. Direct.</span>
+      <a href="#book" class="footer-cta-btn">
+        Book Direct
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 8h10M9 4l4 4-4 4"/></svg>
+      </a>
+    </div>
+  </div>
+
+  <div class="container">
+    <div class="footer-grid">
+      <div>
+        <p class="footer-brand">Cabo Costa</p>
+        <p class="footer-desc">Luxury residences in Los Cabos — where the coast becomes home.</p>
+        <a href="https://wa.me/526240000000" target="_blank" rel="noopener noreferrer" class="wa-btn">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12 0C5.373 0 0 5.373 0 12c0 2.123.554 4.117 1.526 5.845L.057 23.43a.75.75 0 00.95.95l5.75-1.469A11.946 11.946 0 0012 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 22c-1.714 0-3.374-.45-4.827-1.305l-.374-.224-3.534.915.915-3.446-.213-.335A9.96 9.96 0 012 12c0-5.514 4.486-10 10-10s10 4.486 10 10-4.486 10-10 10z"/></svg>
+          Chat with us
+        </a>
+      </div>
+
+      <div>
+        <p class="footer-col-label">Quick Links</p>
+        <ul class="footer-links">
+          <li><a href="#stays">Stays</a></li>
+          <li><a href="#amenities">Amenities</a></li>
+          <li><a href="#location">Location</a></li>
+          <li><a href="#faq">FAQ</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <p class="footer-col-label">Contact</p>
+        <div class="footer-contact">
+          <span>Cabo San Lucas, BCS, México</span>
+          <span>Managed by <a href="https://delmarboutique.com" target="_blank" rel="noopener noreferrer">Del Mar Boutique</a></span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="footer-bottom">
+    <div class="container footer-bottom-inner">
+      <span>© <span id="year"></span> Cabo Costa. All rights reserved.</span>
+      <div class="footer-legal" style="margin-left:auto">
+        <a href="/privacy">Privacy Policy</a>
+        <a href="/terms">Terms</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<script>
+  // Year
+  document.getElementById('year').textContent = new Date().getFullYear();
+
+  // Header scroll
+  const header = document.getElementById('site-header');
+  window.addEventListener('scroll', () => {
+    header.classList.toggle('scrolled', window.scrollY > 60);
+  }, { passive: true });
+
+  // Hamburger
+  const hamburger = document.getElementById('hamburger');
+  const mobileNav = document.getElementById('mobile-nav');
+  let open = false;
+  hamburger.addEventListener('click', () => {
+    open = !open;
+    mobileNav.classList.toggle('open', open);
+    hamburger.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+    hamburger.querySelector('svg').innerHTML = open
+      ? '<path d="M6 18L18 6M6 6l12 12"/>'
+      : '<path d="M3 12h18M3 6h18M3 18h18"/>';
+  });
+  document.querySelectorAll('.mobile-link').forEach(a => a.addEventListener('click', () => {
+    open = false; mobileNav.classList.remove('open');
+  }));
+
+  // Booking bar
+  const checkIn  = document.getElementById('checkin');
+  const checkOut = document.getElementById('checkout');
+  const avail    = document.getElementById('check-avail');
+  const today    = new Date().toISOString().split('T')[0];
+  checkIn.min  = today;
+  checkOut.min = today;
+  function updateAvail() {
+    avail.disabled = !(checkIn.value && checkOut.value);
+    if (checkIn.value) checkOut.min = checkIn.value;
+  }
+  checkIn.addEventListener('change', updateAvail);
+  checkOut.addEventListener('change', updateAvail);
+
+  let guests = 2;
+  document.getElementById('guest-minus').addEventListener('click', () => {
+    guests = Math.max(1, guests - 1);
+    document.getElementById('guest-count').textContent = guests;
+  });
+  document.getElementById('guest-plus').addEventListener('click', () => {
+    guests = Math.min(12, guests + 1);
+    document.getElementById('guest-count').textContent = guests;
+  });
+
+  // FAQ accordion
+  document.querySelectorAll('.faq-q').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const item = btn.closest('.faq-item');
+      const wasOpen = item.classList.contains('open');
+      document.querySelectorAll('.faq-item').forEach(i => i.classList.remove('open'));
+      if (!wasOpen) item.classList.add('open');
+    });
+  });
+</script>
+</body>
+</html>
