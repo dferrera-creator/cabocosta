@@ -50,7 +50,7 @@
   }
   *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
   html { font-family: var(--font-body); font-size: 16px; scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
-  body { background: var(--bg); color: var(--fg); min-height: 100vh; line-height: 1.6; }
+  body { background: var(--bg); color: var(--fg); min-height: 100vh; line-height: 1.6; scroll-padding-bottom: 64px; }
   h1,h2,h3 { font-family: var(--font-display); font-weight: 400; line-height: 1.15; }
   a { text-decoration: none; }
   .container { width: 100%; max-width: var(--container-max); margin-inline: auto; padding-inline: clamp(1rem,5vw,4rem); }
@@ -170,8 +170,43 @@
   .faq-a { display: none; padding: 0 0 1.25rem; font-size: 0.9375rem; color: var(--fg-muted); line-height: 1.7; }
   .faq-item.open .faq-a { display: block; }
 
-  /* ── Guesty booking widget ── */
-  .guesty-section { background: var(--surface); border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); padding: 1.5rem 0; }
+  /* ── Hero widget ── */
+  .hero-widget {
+    position: relative; z-index: 2;
+    background: rgba(13,13,13,0.65);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border: 1px solid rgba(201,162,75,0.25);
+    border-radius: var(--radius-md);
+    padding: 1.25rem 1.5rem 1rem;
+    margin-top: 2.5rem;
+    max-width: 760px;
+  }
+  .hero-widget-label {
+    font-size: 0.7rem; text-transform: uppercase; letter-spacing: 0.14em;
+    color: var(--accent); margin-bottom: 0.6rem;
+  }
+
+  /* ── Sticky booking bar ── */
+  .sticky-bar {
+    position: fixed; bottom: 0; left: 0; right: 0; z-index: 45;
+    background: var(--surface);
+    border-top: 1px solid var(--border);
+    box-shadow: 0 -4px 24px rgba(13,13,13,0.09);
+    transform: translateY(100%);
+    transition: transform 380ms var(--ease-brand);
+  }
+  .sticky-bar.visible { transform: translateY(0); }
+  .sticky-bar-inner {
+    display: flex; align-items: center; gap: 1rem;
+    padding: 0.75rem 0;
+  }
+  .sticky-bar-brand { font-family: var(--font-display); font-size: 1.1rem; color: var(--fg); display: none; }
+  .sticky-bar-tagline { font-size: 0.8125rem; color: var(--fg-muted); display: none; }
+  @media(min-width:600px){ .sticky-bar-brand, .sticky-bar-tagline { display: block; } }
+  .sticky-bar-sep { width: 1px; height: 28px; background: var(--border); display: none; }
+  @media(min-width:600px){ .sticky-bar-sep { display: block; } }
+  .sticky-bar-cta { margin-left: auto; }
 
   /* ── Footer ── */
   footer { background: var(--color-obsidian); color: #EDE8DF; }
@@ -255,8 +290,13 @@
     <h1 class="hero-title">Where the Coast<br />Becomes Home</h1>
     <p class="hero-sub">Luxury residences managed by Del Mar Boutique. Book direct for the best rate, flexible cancellation, and a welcome package.</p>
     <div class="hero-ctas">
-      <a href="#book" class="btn btn-primary btn-md">Check Availability</a>
       <a href="#stays" class="btn btn-ghost btn-md">Explore Stays</a>
+    </div>
+
+    <!-- Guesty booking widget in hero -->
+    <div class="hero-widget" id="book">
+      <p class="hero-widget-label">Check Availability</p>
+      <div id="search-widget_IO312PWQ"><script>!function(e,t,a,n,c,r){function s(t){e.console.log("[Guesty Embedded Widget]:",t)}var i,d,l,o,y,m,g,h,p,u;n&&(i=n,d=t.getElementsByTagName("head")[0],(l=t.createElement("link")).rel="stylesheet",l.type="text/css",l.href=i,l.media="all",d.appendChild(l)),o=function(){try{e[a].create(r).catch(function(e){s(e.message)})}catch(e){s(e.message)}},h=!1,y=c,m=function(){h||this.readyState&&"complete"!=this.readyState||(h=!0,o())},(g=t.createElement("script")).type="text/javascript",g.src=y,g.async="true",g.onload=g.onreadystatechange=m,p=g,(u=t.getElementsByTagName("script")[0]).parentNode.insertBefore(p,u)}(window,document,"GuestySearchBarWidget","https://s3.amazonaws.com/guesty-frontend-production/search-bar-production.css","https://s3.amazonaws.com/guesty-frontend-production/search-bar-production.js",{"siteUrl":"delmar-cabocosta.guestybookings.com","color":"#206CFF"});</script></div>
     </div>
   </div>
 </section>
@@ -428,10 +468,15 @@
   </div>
 </section>
 
-<!-- ── Guesty Booking Widget ── -->
-<div class="guesty-section" id="book">
+<!-- ── Sticky Booking Bar ── -->
+<div class="sticky-bar" id="sticky-bar" aria-hidden="true">
   <div class="container">
-    <div id="search-widget_IO312PWQ"><script>!function(e,t,a,n,c,r){function s(t){e.console.log("[Guesty Embedded Widget]:",t)}var i,d,l,o,y,m,g,h,p,u;n&&(i=n,d=t.getElementsByTagName("head")[0],(l=t.createElement("link")).rel="stylesheet",l.type="text/css",l.href=i,l.media="all",d.appendChild(l)),o=function(){try{e[a].create(r).catch(function(e){s(e.message)})}catch(e){s(e.message)}},h=!1,y=c,m=function(){h||this.readyState&&"complete"!=this.readyState||(h=!0,o())},(g=t.createElement("script")).type="text/javascript",g.src=y,g.async="true",g.onload=g.onreadystatechange=m,p=g,(u=t.getElementsByTagName("script")[0]).parentNode.insertBefore(p,u)}(window,document,"GuestySearchBarWidget","https://s3.amazonaws.com/guesty-frontend-production/search-bar-production.css","https://s3.amazonaws.com/guesty-frontend-production/search-bar-production.js",{"siteUrl":"delmar-cabocosta.guestybookings.com","color":"#206CFF"});</script></div>
+    <div class="sticky-bar-inner">
+      <span class="sticky-bar-brand">Cabo Costa</span>
+      <div class="sticky-bar-sep"></div>
+      <span class="sticky-bar-tagline">Luxury stays in Los Cabos</span>
+      <a href="#book" class="btn btn-primary btn-sm sticky-bar-cta">Check Availability</a>
+    </div>
   </div>
 </div>
 
@@ -514,6 +559,21 @@
   document.querySelectorAll('.mobile-link').forEach(a => a.addEventListener('click', () => {
     open = false; mobileNav.classList.remove('open');
   }));
+
+  // Sticky booking bar — appears once hero leaves viewport
+  const stickyBar = document.getElementById('sticky-bar');
+  const heroEl = document.querySelector('.hero');
+  if (stickyBar && heroEl) {
+    const obs = new IntersectionObserver(
+      ([entry]) => {
+        const show = !entry.isIntersecting;
+        stickyBar.classList.toggle('visible', show);
+        stickyBar.setAttribute('aria-hidden', String(!show));
+      },
+      { threshold: 0 }
+    );
+    obs.observe(heroEl);
+  }
 
   // FAQ accordion
   document.querySelectorAll('.faq-q').forEach(btn => {
