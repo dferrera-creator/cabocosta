@@ -170,17 +170,8 @@
   .faq-a { display: none; padding: 0 0 1.25rem; font-size: 0.9375rem; color: var(--fg-muted); line-height: 1.7; }
   .faq-item.open .faq-a { display: block; }
 
-  /* ── Booking bar ── */
-  .booking-bar { position: sticky; bottom: 0; z-index: 40; background: var(--surface); border-top: 1px solid var(--border); box-shadow: 0 -4px 24px rgba(13,13,13,0.08); }
-  .booking-inner { display: flex; flex-wrap: wrap; align-items: center; gap: 0.75rem; padding: 0.75rem 0; }
-  .booking-field { display: flex; flex-direction: column; min-width: 110px; flex: 1; }
-  .booking-label { font-size: 0.625rem; text-transform: uppercase; letter-spacing: 0.1em; color: var(--fg-muted); margin-bottom: 2px; }
-  .booking-field input, .booking-field select { font-family: var(--font-body); font-size: 0.875rem; background: transparent; border: none; color: var(--fg); outline: none; cursor: pointer; padding: 0; min-width: 0; }
-  .divider { width: 1px; height: 2rem; background: var(--border); display: none; }
-  @media(min-width:640px){ .divider { display: block; } }
-  .guest-ctrl { display: flex; align-items: center; gap: 0.5rem; font-size: 0.875rem; }
-  .guest-btn { width: 24px; height: 24px; border-radius: 50%; border: 1px solid var(--border); background: none; color: var(--fg); cursor: pointer; display: flex; align-items: center; justify-content: center; font-size: 1rem; transition: border-color 200ms; }
-  .guest-btn:hover { border-color: var(--accent); }
+  /* ── Guesty booking widget ── */
+  .guesty-section { background: var(--surface); border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); padding: 1.5rem 0; }
 
   /* ── Footer ── */
   footer { background: var(--color-obsidian); color: #EDE8DF; }
@@ -437,32 +428,10 @@
   </div>
 </section>
 
-<!-- ── Booking bar ── -->
-<div class="booking-bar" id="book">
+<!-- ── Guesty Booking Widget ── -->
+<div class="guesty-section" id="book">
   <div class="container">
-    <div class="booking-inner">
-      <div class="booking-field">
-        <span class="booking-label">Check-in</span>
-        <input type="date" id="checkin" aria-label="Check-in date" />
-      </div>
-      <div class="divider" aria-hidden="true"></div>
-      <div class="booking-field">
-        <span class="booking-label">Check-out</span>
-        <input type="date" id="checkout" aria-label="Check-out date" />
-      </div>
-      <div class="divider" aria-hidden="true"></div>
-      <div class="booking-field" style="min-width:auto;flex:0">
-        <span class="booking-label">Guests</span>
-        <div class="guest-ctrl">
-          <button class="guest-btn" id="guest-minus" aria-label="Remove guest">−</button>
-          <span id="guest-count">2</span>
-          <button class="guest-btn" id="guest-plus" aria-label="Add guest">+</button>
-        </div>
-      </div>
-      <button class="btn btn-primary btn-md" id="check-avail" disabled style="margin-left:auto;flex-shrink:0">
-        Check Availability
-      </button>
-    </div>
+    <div id="search-widget_IO312PWQ"><script>!function(e,t,a,n,c,r){function s(t){e.console.log("[Guesty Embedded Widget]:",t)}var i,d,l,o,y,m,g,h,p,u;n&&(i=n,d=t.getElementsByTagName("head")[0],(l=t.createElement("link")).rel="stylesheet",l.type="text/css",l.href=i,l.media="all",d.appendChild(l)),o=function(){try{e[a].create(r).catch(function(e){s(e.message)})}catch(e){s(e.message)}},h=!1,y=c,m=function(){h||this.readyState&&"complete"!=this.readyState||(h=!0,o())},(g=t.createElement("script")).type="text/javascript",g.src=y,g.async="true",g.onload=g.onreadystatechange=m,p=g,(u=t.getElementsByTagName("script")[0]).parentNode.insertBefore(p,u)}(window,document,"GuestySearchBarWidget","https://s3.amazonaws.com/guesty-frontend-production/search-bar-production.css","https://s3.amazonaws.com/guesty-frontend-production/search-bar-production.js",{"siteUrl":"delmar-cabocosta.guestybookings.com","color":"#206CFF"});<\/script></div>
   </div>
 </div>
 
@@ -545,30 +514,6 @@
   document.querySelectorAll('.mobile-link').forEach(a => a.addEventListener('click', () => {
     open = false; mobileNav.classList.remove('open');
   }));
-
-  // Booking bar
-  const checkIn  = document.getElementById('checkin');
-  const checkOut = document.getElementById('checkout');
-  const avail    = document.getElementById('check-avail');
-  const today    = new Date().toISOString().split('T')[0];
-  checkIn.min  = today;
-  checkOut.min = today;
-  function updateAvail() {
-    avail.disabled = !(checkIn.value && checkOut.value);
-    if (checkIn.value) checkOut.min = checkIn.value;
-  }
-  checkIn.addEventListener('change', updateAvail);
-  checkOut.addEventListener('change', updateAvail);
-
-  let guests = 2;
-  document.getElementById('guest-minus').addEventListener('click', () => {
-    guests = Math.max(1, guests - 1);
-    document.getElementById('guest-count').textContent = guests;
-  });
-  document.getElementById('guest-plus').addEventListener('click', () => {
-    guests = Math.min(12, guests + 1);
-    document.getElementById('guest-count').textContent = guests;
-  });
 
   // FAQ accordion
   document.querySelectorAll('.faq-q').forEach(btn => {
