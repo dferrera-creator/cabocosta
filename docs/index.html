@@ -102,8 +102,8 @@
   .mobile-nav .btn { width: 100%; justify-content: center; }
 
   /* ── Hero ── */
-  .hero { min-height: 100svh; display: flex; align-items: flex-end; position: relative; background: #070d24; }
-  .hero-content { position: relative; z-index: 2; padding-bottom: 3rem; padding-top: calc(var(--header-height) + 3rem); text-align: center; }
+  .hero { min-height: 100svh; display: flex; align-items: center; position: relative; background: #070d24; }
+  .hero-content { position: relative; z-index: 2; padding-block: calc(var(--header-height) + 2rem) 2rem; text-align: center; }
 
   /* Cinematic media layer (animated scene + optional video) */
   .hero-media { position: absolute; inset: 0; overflow: hidden; z-index: 0; }
@@ -400,16 +400,8 @@
     <div class="hero-overlay"></div>
   </div>
   <div class="container hero-content">
-    <p class="hero-eyebrow">Cabo San Lucas · Los Cabos, Mexico</p>
-    <h1 class="hero-title">Where the Coast<br />Becomes Home</h1>
-    <p class="hero-sub">Luxury residences managed by Del Mar Boutique. Book direct for the best rate, flexible cancellation, and a welcome package.</p>
-    <div class="hero-ctas">
-      <a href="#stays" class="btn btn-ghost btn-md">Explore Stays</a>
-    </div>
-
     <!-- Booking widget (same design as monterocellastays.com) -->
     <div class="hero-booking">
-      <div class="hero-booking-title">Book direct for the best rate</div>
       <div class="hero-booking-fields">
         <div class="hb-field">
           <span class="hb-label">Check-in</span>
