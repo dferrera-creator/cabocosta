@@ -314,7 +314,7 @@
       <a href="#faq">FAQ</a>
     </nav>
 
-    <a href="#" class="lang-btn">Español</a>
+    <a href="#" class="lang-btn" data-lang-toggle>Español</a>
 
     <a href="#hero-section" onclick="return goBook(event)" class="btn btn-primary btn-sm cta-desktop">Book Now</a>
 
@@ -331,7 +331,7 @@
       <a href="#amenities" class="mobile-link">Amenities</a>
       <a href="#location" class="mobile-link">Location</a>
       <a href="#faq" class="mobile-link">FAQ</a>
-      <a href="#" class="lang-link">Español</a>
+      <a href="#" class="lang-link" data-lang-toggle>Español</a>
       <a href="#hero-section" onclick="return goBook(event)" class="btn btn-primary">Book Now</a>
     </div>
   </div>
@@ -693,7 +693,7 @@
   hamburger.addEventListener('click', () => {
     open = !open;
     mobileNav.classList.toggle('open', open);
-    hamburger.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+    hamburger.setAttribute('aria-label', ES && LANG === 'es' ? (open ? 'Cerrar menú' : 'Abrir menú') : (open ? 'Close menu' : 'Open menu'));
     hamburger.querySelector('svg').innerHTML = open
       ? '<path d="M6 18L18 6M6 6l12 12"/>'
       : '<path d="M3 12h18M3 6h18M3 18h18"/>';
@@ -768,7 +768,7 @@
   })();
 
   // Booking (same behaviour as monterocellastays.com)
-  var SITE = { bookingUrl: 'https://delmar-cabocosta.guestybookings.com/properties' };
+  
   function goBook(e) {
     if (e) e.preventDefault();
     window.scrollTo({ top: 0, behavior: 'smooth' });
@@ -800,7 +800,7 @@
     var ciEl = document.getElementById(ciId), coEl = document.getElementById(coId);
     if (!ciEl.value) { ciEl.focus(); if (ciEl.showPicker) try { ciEl.showPicker(); } catch (e) {} return; }
     if (!coEl.value || coEl.value <= ciEl.value) { coEl.focus(); if (coEl.showPicker) try { coEl.showPicker(); } catch (e) {} return; }
-    var url = new URL(SITE.bookingUrl);
+    var url = new URL(BOOKING_BASE + '/' + LANG + '/properties');
     url.searchParams.set('checkIn', ciEl.value); url.searchParams.set('checkOut', coEl.value); url.searchParams.set('minOccupancy', guests);
     window.open(url.toString(), '_blank', 'noopener,noreferrer');
   }
@@ -813,6 +813,102 @@
   function onBarScroll() { bookingBar.classList.toggle('visible', window.scrollY > heroEl.offsetHeight - 100); }
   window.addEventListener('scroll', onBarScroll, { passive: true });
   onBarScroll();
+
+
+  // ── Language (EN/ES) — keeps the homepage and the Guesty booking engine in the same language ──
+  var ES = {
+    'Luxury Stays in Los Cabos — Cabo Costa':'Estancias de lujo en Los Cabos — Cabo Costa',
+    'Stays':'Estancias','Amenities':'Amenidades','Location':'Ubicación','FAQ':'Preguntas frecuentes',
+    'Book Now':'Reservar','Check-in':'Llegada','Check-out':'Salida','Guests':'Huéspedes','Check availability':'Ver disponibilidad',
+    'Check-in date':'Fecha de llegada','Check-out date':'Fecha de salida','Add guest':'Agregar huésped','Remove guest':'Quitar huésped',
+    'Open menu':'Abrir menú','Close menu':'Cerrar menú',
+    'Our Stays':'Nuestras estancias','Curated for Every Escape':'Pensadas para cada escapada',
+    'Each residence at Cabo Costa is designed for comfort, privacy, and views of the Sea of Cortez and El Arco from select residences.':'Cada residencia de Cabo Costa está pensada para el confort y la privacidad, con vistas al Mar de Cortés y a El Arco desde residencias selectas.',
+    'Studio':'Estudio','1BR':'1 Rec.','2BR':'2 Rec.',
+    'Studio Suite':'Suite Estudio','One-Bedroom Residence':'Residencia de una recámara','Two-Bedroom Penthouse':'Penthouse de dos recámaras',
+    '1 bed · 1 bath · Up to 2 guests':'1 cama · 1 baño · Hasta 2 huéspedes','1 bed · 1.5 baths · Up to 3 guests':'1 cama · 1.5 baños · Hasta 3 huéspedes','2 beds · 2 baths · Up to 5 guests':'2 camas · 2 baños · Hasta 5 huéspedes',
+    'From $180 / night':'Desde $180 USD / noche','From $250 / night':'Desde $250 USD / noche','From $420 / night':'Desde $420 USD / noche',
+    'Resort-Level Living':'Vida a nivel resort',
+    'Shared community amenities at Cabo Costa — infinity pool, clubhouse, fitness center and more, all included with your stay. Select residences add private plunge pools or rooftop terraces.':'Amenidades comunitarias de Cabo Costa — alberca infinita, casa club, gimnasio y más, todo incluido en tu estancia. Residencias selectas suman albercas privadas o terrazas en la azotea.',
+    'Infinity Pool':'Alberca infinita','Clubhouse':'Casa club','Fitness Center':'Gimnasio','Jacuzzi':'Jacuzzi','Pool Bar & Snack Bar':'Bar de alberca y snack bar',
+    'Sundeck & Lounge':'Solárium y lounge','Kids Area':'Área infantil','Gated, 24/7 Security':'Acceso controlado y seguridad 24/7','Concierge':'Concierge',
+    'Ocean & Arch Views':'Vistas al mar y al Arco','Select residences':'Residencias selectas',
+    'Everything at':'Todo a','your doorstep':'tu alcance',
+    'Cabo Costa is a gated residential community in El Tezal, just off Vía La Paloma — a quiet neighborhood minutes from Médano Beach, the marina and downtown Cabo San Lucas, with views toward the Sea of Cortez and El Arco from select residences.':'Cabo Costa es una comunidad residencial cerrada en El Tezal, a un lado de la Vía La Paloma — un vecindario tranquilo a minutos de la Playa El Médano, la marina y el centro de Cabo San Lucas, con vistas hacia el Mar de Cortés y El Arco desde residencias selectas.',
+    'Médano Beach':'Playa El Médano','Swimming · Water sports · Beach clubs':'Nado · Deportes acuáticos · Beach clubs',
+    'Downtown Cabo San Lucas':'Centro de Cabo San Lucas','Restaurants · Shops · Nightlife':'Restaurantes · Tiendas · Vida nocturna',
+    'Cabo San Lucas Marina':'Marina de Cabo San Lucas','Sport fishing · Whale watching · Dining':'Pesca deportiva · Avistamiento de ballenas · Gastronomía',
+    'Los Cabos Airport (SJD)':'Aeropuerto de Los Cabos (SJD)','International arrivals':'Llegadas internacionales',
+    'San José del Cabo':'San José del Cabo','Art District · Galleries · Fine dining':'Distrito de arte · Galerías · Alta cocina',
+    '~5 min':'~5 min','~10 min':'~10 min','~35 min':'~35 min','~40 min':'~40 min','Approximate drive times.':'Tiempos aproximados en auto.',
+    'Common Questions':'Preguntas comunes',
+    'What is the check-in and check-out time?':'¿A qué hora es el check-in y el check-out?',
+    'Check-in is at 3:00 PM and check-out is at 11:00 AM. Early check-in and late check-out may be available upon request.':'El check-in es a las 3:00 PM y el check-out a las 11:00 AM. Puede haber check-in anticipado y check-out tardío bajo solicitud.',
+    'Is there a minimum stay?':'¿Hay estancia mínima?',
+    'Yes, our minimum stay is 2 nights. Longer minimum stays may apply during peak season and holidays.':'Sí, la estancia mínima es de 2 noches. En temporada alta y días festivos pueden aplicar mínimos más largos.',
+    'What is the cancellation policy?':'¿Cuál es la política de cancelación?',
+    'We offer flexible cancellation — full refund if cancelled at least 7 days before check-in. Bookings made directly enjoy the most flexible terms.':'Ofrecemos cancelación flexible — reembolso total si cancelas al menos 7 días antes del check-in. Las reservas directas tienen las condiciones más flexibles.',
+    'Are pets allowed?':'¿Se permiten mascotas?',
+    'Pets are not permitted at Cabo Costa residences to maintain a pristine experience for all guests.':'No se permiten mascotas en las residencias de Cabo Costa, para mantener una experiencia impecable para todos los huéspedes.',
+    'Why should I book directly instead of through Airbnb or VRBO?':'¿Por qué reservar directo y no por Airbnb o VRBO?',
+    'Booking direct guarantees the best available rate, waives platform fees, includes a welcome package, and gives you direct access to our concierge team for a fully personalised experience.':'Reservar directo garantiza la mejor tarifa disponible, elimina las comisiones de plataforma, incluye un paquete de bienvenida y te da acceso directo a nuestro equipo de concierge para una experiencia totalmente personalizada.',
+    'Better rates. More perks. Direct.':'Mejores tarifas. Más beneficios. Directo.','Book Direct':'Reserva directo',
+    'Luxury residences in Los Cabos — where the coast becomes home.':'Residencias de lujo en Los Cabos — donde la costa se vuelve hogar.',
+    'Chat with us':'Escríbenos','Quick Links':'Enlaces rápidos','Contact':'Contacto',
+    'El Tezal, Cabo San Lucas, BCS, México':'El Tezal, Cabo San Lucas, BCS, México','Managed by':'Administrado por',
+    'Cabo Costa. All rights reserved.':'Cabo Costa. Todos los derechos reservados.','Privacy Policy':'Política de privacidad','Terms':'Términos'
+  };
+  var META_DESC = {
+    en:'Book direct at Cabo Costa — luxury residences in Cabo San Lucas with best price guarantee, flexible cancellation, and exclusive perks.',
+    es:'Reserva directo en Cabo Costa — residencias de lujo en Cabo San Lucas con garantía de mejor precio, cancelación flexible y beneficios exclusivos.'
+  };
+  var LANG = 'en';
+  var BOOKING_BASE = 'https://delmar-cabocosta.guestybookings.com';
+  function setText(node, lang) {
+    var cur = node.nodeValue, trimmed = cur.trim();
+    if (!trimmed) return;
+    if (node.__en === undefined) {
+      if (!Object.prototype.hasOwnProperty.call(ES, trimmed)) return;
+      node.__en = trimmed;
+    }
+    var out = lang === 'es' ? ES[node.__en] : node.__en;
+    node.nodeValue = cur.replace(trimmed, out);
+    // keep the "current text" consistent for next swap
+    node.__cur = out;
+  }
+  function applyLang(lang) {
+    LANG = lang === 'es' ? 'es' : 'en';
+    document.documentElement.lang = LANG;
+    document.title = LANG === 'es' ? ES['Luxury Stays in Los Cabos — Cabo Costa'] : 'Luxury Stays in Los Cabos — Cabo Costa';
+    var md = document.querySelector('meta[name="description"]'); if (md) md.setAttribute('content', META_DESC[LANG]);
+    var w = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT, {
+      acceptNode: function (n) {
+        var t = n.parentNode && n.parentNode.nodeName;
+        return (t === 'SCRIPT' || t === 'STYLE') ? NodeFilter.FILTER_REJECT : NodeFilter.FILTER_ACCEPT;
+      }
+    });
+    var n; while ((n = w.nextNode())) setText(n, LANG);
+    document.querySelectorAll('[aria-label]').forEach(function (el) {
+      if (el.__enA === undefined) { var a = el.getAttribute('aria-label'); if (!Object.prototype.hasOwnProperty.call(ES, a)) return; el.__enA = a; }
+      el.setAttribute('aria-label', LANG === 'es' ? ES[el.__enA] : el.__enA);
+    });
+    // "Español" ⇄ "English" toggle shows the OTHER language
+    document.querySelectorAll('[data-lang-toggle]').forEach(function (el) { el.textContent = LANG === 'es' ? 'English' : 'Español'; el.setAttribute('hreflang', LANG === 'es' ? 'en' : 'es'); });
+    document.querySelectorAll('.footer-cta-btn').forEach(function () {});
+    try { localStorage.setItem('cc-lang', LANG); } catch (e) {}
+    var u = new URL(location.href); u.searchParams.set('lang', LANG); history.replaceState(null, '', u.toString());
+  }
+  function detectLang() {
+    var q = new URLSearchParams(location.search).get('lang');
+    if (q === 'es' || q === 'en') return q;
+    try { var s = localStorage.getItem('cc-lang'); if (s === 'es' || s === 'en') return s; } catch (e) {}
+    var nl = (navigator.languages && navigator.languages[0]) || navigator.language || 'en';
+    return /^es/i.test(nl) ? 'es' : 'en';
+  }
+  document.querySelectorAll('[data-lang-toggle]').forEach(function (el) {
+    el.addEventListener('click', function (e) { e.preventDefault(); applyLang(LANG === 'es' ? 'en' : 'es'); });
+  });
+  applyLang(detectLang());
 
   // FAQ accordion
   document.querySelectorAll('.faq-q').forEach(btn => {
