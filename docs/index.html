@@ -238,6 +238,27 @@
   .stay-meta { font-size: 0.8125rem; color: var(--fg-muted); margin-bottom: 1rem; }
   .stay-price { font-size: 0.875rem; font-weight: 500; color: var(--accent); }
 
+  /* Virtual tour */
+  .tour { display: grid; grid-template-columns: 3fr 2fr; align-items: center; margin-top: 4rem; background: var(--surface); border-radius: var(--radius-md); overflow: hidden; }
+  .tour-img { display: block; width: 100%; height: 100%; min-height: 220px; object-fit: cover; }
+  .tour-body { padding: clamp(1.5rem,3vw,2.5rem); }
+  .tour-title { font-size: 1.75rem; margin-bottom: 0.75rem; }
+  .tour-text { color: var(--fg-muted); margin-bottom: 1.5rem; }
+  .tour-btn { display: inline-block; padding: 0.75rem 1.25rem; border: 1px solid var(--accent); border-radius: var(--radius-sm); color: var(--fg); font-size: 0.9375rem; font-weight: 500; transition: background var(--duration-base), color var(--duration-base); }
+  .tour-btn:hover { background: var(--accent); color: var(--color-obsidian); }
+  .tour-btn:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+  @media (max-width: 800px) { .tour { grid-template-columns: 1fr; } }
+
+  /* Loyalty preview */
+  .club { padding: 4rem 0; color: #F5F0E8; }
+  .club-inner { display: grid; grid-template-columns: 2fr 3fr; gap: 1.5rem 4rem; align-items: center; }
+  .club-title { font-size: clamp(1.75rem,4vw,2.5rem); margin-bottom: 0.75rem; }
+  .club-text, .club-note { color: rgba(245,240,232,0.72); }
+  .club-list { list-style: none; }
+  .club-list li { padding: 0.875rem 0; border-bottom: 1px solid rgba(201,162,75,0.3); }
+  .club-note { font-size: 0.8125rem; margin-top: 1rem; }
+  @media (max-width: 800px) { .club-inner { grid-template-columns: 1fr; } }
+
   /* Amenities */
   .amenities-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px,1fr)); gap: 1rem; margin-top: 3rem; }
   .amenity { display: flex; flex-direction: column; align-items: flex-start; gap: 0.75rem; padding: 1.5rem; border-radius: var(--radius-md); background: var(--surface); border: 1px solid var(--border); }
@@ -473,6 +494,16 @@
         </div>
       </div>
     </div>
+
+    <!-- TEMPORARY: this tour shows Monte Rocella. Swap image, copy and link when the Cabo Costa tour exists. -->
+    <div class="tour" id="tour">
+      <img class="tour-img" src="tour-monte-rocella.jpg" width="745" height="440" alt="" loading="lazy">
+      <div class="tour-body">
+        <h3 class="tour-title">Take a 360° tour of Monte Rocella</h3>
+        <p class="tour-text">We don’t have a Cabo Costa tour yet. For now, look around Monte Rocella, another Cabo San Lucas property managed by Del Mar Boutique. Homes and views at Cabo Costa are different.</p>
+        <a class="tour-btn" href="https://kuula.co/share/Lwnl0/collection/7dVN6?logo=-1&amp;info=0&amp;fs=1&amp;vr=1&amp;zoom=1&amp;autorotate=0.08&amp;autop=10&amp;theme=000000ff&amp;thumbs=1&amp;keys=0" target="_blank" rel="noopener">Open the Monte Rocella tour</a>
+      </div>
+    </div>
   </div>
 </section>
 
@@ -567,6 +598,24 @@
         </div>
         <p class="drive-foot">Approximate drive times.</p>
       </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── Loyalty (TEMPLATE: name, benefits and terms are not official) ── -->
+<section id="club" class="section-dark club">
+  <div class="container club-inner">
+    <div>
+      <h2 class="club-title">Cabo Costa Club</h2>
+      <p class="club-text">We’re planning a loyalty program for guests who book direct.</p>
+    </div>
+    <div>
+      <ul class="club-list">
+        <li>Member rates on direct bookings</li>
+        <li>Credit toward your next stay</li>
+        <li>Priority help on WhatsApp</li>
+      </ul>
+      <p class="club-note">Preview only. The program isn’t open yet, and its name, benefits and terms may change.</p>
     </div>
   </div>
 </section>
@@ -835,6 +884,15 @@
     'Studio Suite':'Suite Estudio','One-Bedroom Residence':'Residencia de una recámara','Two-Bedroom Penthouse':'Penthouse de dos recámaras',
     '1 bed · 1 bath · Up to 2 guests':'1 cama · 1 baño · Hasta 2 huéspedes','1 bed · 1.5 baths · Up to 3 guests':'1 cama · 1.5 baños · Hasta 3 huéspedes','2 beds · 2 baths · Up to 5 guests':'2 camas · 2 baños · Hasta 5 huéspedes',
     'From $180 / night':'Desde $180 USD / noche','From $250 / night':'Desde $250 USD / noche','From $420 / night':'Desde $420 USD / noche',
+    'Take a 360° tour of Monte Rocella':'Recorre Monte Rocella en 360°',
+    'We don’t have a Cabo Costa tour yet. For now, look around Monte Rocella, another Cabo San Lucas property managed by Del Mar Boutique. Homes and views at Cabo Costa are different.':'Aún no tenemos un recorrido de Cabo Costa. Por ahora, conoce Monte Rocella, otra propiedad en Cabo San Lucas administrada por Del Mar Boutique. Las residencias y vistas de Cabo Costa son distintas.',
+    'Open the Monte Rocella tour':'Abrir el recorrido de Monte Rocella',
+    'Cabo Costa Club':'Cabo Costa Club',
+    'We’re planning a loyalty program for guests who book direct.':'Estamos preparando un programa de lealtad para huéspedes que reservan directo.',
+    'Member rates on direct bookings':'Tarifas para miembros al reservar directo',
+    'Credit toward your next stay':'Crédito para tu próxima estancia',
+    'Priority help on WhatsApp':'Atención prioritaria por WhatsApp',
+    'Preview only. The program isn’t open yet, and its name, benefits and terms may change.':'Solo es un avance. El programa aún no está abierto y su nombre, beneficios y condiciones pueden cambiar.',
     'Resort-Level Living':'Vida a nivel resort',
     'Shared community amenities at Cabo Costa — infinity pool, clubhouse, fitness center and more, all included with your stay. Select residences add private plunge pools or rooftop terraces.':'Amenidades comunitarias de Cabo Costa — alberca infinita, casa club, gimnasio y más, todo incluido en tu estancia. Residencias selectas suman albercas privadas o terrazas en la azotea.',
     'Infinity Pool':'Alberca infinita','Clubhouse':'Casa club','Fitness Center':'Gimnasio','Jacuzzi':'Jacuzzi','Pool Bar & Snack Bar':'Bar de alberca y snack bar',
