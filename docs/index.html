@@ -231,12 +231,16 @@
   .stays-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px,1fr)); gap: 1.5rem; margin-top: 3rem; }
   .stay-card { border-radius: var(--radius-md); overflow: hidden; border: 1px solid var(--border); background: var(--surface); box-shadow: var(--shadow-sm); transition: box-shadow var(--duration-base) var(--ease-brand), transform var(--duration-base) var(--ease-brand); }
   .stay-card:hover { box-shadow: var(--shadow-md); transform: translateY(-3px); }
-  .stay-img { height: 220px; background: linear-gradient(135deg, #2a1f10, #1a150a); display: flex; align-items: center; justify-content: center; }
-  .stay-img-label { font-family: var(--font-display); font-size: 1.5rem; color: rgba(201,162,75,0.4); letter-spacing: 0.06em; }
+  .stay-img { position: relative; aspect-ratio: 3/2; background: var(--bg-inset); }
+  .stay-img img { display: block; width: 100%; height: 100%; object-fit: cover; }
+  .stay-ref { position: absolute; left: 0.75rem; bottom: 0.75rem; padding: 0.25rem 0.625rem; border-radius: var(--radius-sm); background: rgba(13,13,13,0.78); color: #fff; font-size: 0.75rem; }
   .stay-body { padding: 1.25rem; }
   .stay-name { font-family: var(--font-display); font-size: 1.25rem; margin-bottom: 0.4rem; }
   .stay-meta { font-size: 0.8125rem; color: var(--fg-muted); margin-bottom: 1rem; }
-  .stay-price { font-size: 0.875rem; font-weight: 500; color: var(--accent); }
+  .stay-btn { font: inherit; font-size: 0.875rem; font-weight: 500; color: var(--fg); background: none; border: 0; border-bottom: 1px solid var(--accent); padding: 0.5rem 0 0.25rem; cursor: pointer; }
+  .stay-btn:hover { color: var(--color-sand-dark); }
+  .stay-btn:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+  .stays-note { margin-top: 1.25rem; font-size: 0.875rem; color: var(--fg-muted); max-width: 44rem; }
 
   /* Operator credentials */
   .creds { padding: 3rem 0 0; }
@@ -490,32 +494,34 @@
     <h2 class="section-title">Curated for Every Escape</h2>
     <p class="section-lead">Each residence at Cabo Costa is designed for comfort, privacy, and views of the Sea of Cortez and El Arco from select residences.</p>
 
+    <!-- TEMPORARY: photos are Monte Rocella interiors used as a reference. Replace with real Cabo Costa rooms; keep the label until then. -->
     <div class="stays-grid">
       <div class="stay-card">
-        <div class="stay-img"><span class="stay-img-label">Studio</span></div>
+        <div class="stay-img"><img src="ref-monte-rocella-living.jpg" alt="" width="1000" height="667" loading="lazy"><span class="stay-ref">Reference photo: Monte Rocella</span></div>
         <div class="stay-body">
-          <div class="stay-name">Studio Suite</div>
-          <div class="stay-meta">1 bed · 1 bath · Up to 2 guests</div>
-          <div class="stay-price">From $180 / night</div>
+          <h3 class="stay-name">Two-bedroom condo</h3>
+          <p class="stay-meta">2 bedrooms</p>
+          <button type="button" class="stay-btn" onclick="handleBarBook()">Check dates and prices</button>
         </div>
       </div>
       <div class="stay-card">
-        <div class="stay-img"><span class="stay-img-label">1BR</span></div>
+        <div class="stay-img"><img src="ref-monte-rocella-bedroom.jpg" alt="" width="1000" height="667" loading="lazy"><span class="stay-ref">Reference photo: Monte Rocella</span></div>
         <div class="stay-body">
-          <div class="stay-name">One-Bedroom Residence</div>
-          <div class="stay-meta">1 bed · 1.5 baths · Up to 3 guests</div>
-          <div class="stay-price">From $250 / night</div>
+          <h3 class="stay-name">Corner penthouse</h3>
+          <p class="stay-meta">2 bedrooms, terrace and private rooftop</p>
+          <button type="button" class="stay-btn" onclick="handleBarBook()">Check dates and prices</button>
         </div>
       </div>
       <div class="stay-card">
-        <div class="stay-img"><span class="stay-img-label">2BR</span></div>
+        <div class="stay-img"><img src="ref-monte-rocella-twin.jpg" alt="" width="1000" height="667" loading="lazy"><span class="stay-ref">Reference photo: Monte Rocella</span></div>
         <div class="stay-body">
-          <div class="stay-name">Two-Bedroom Penthouse</div>
-          <div class="stay-meta">2 beds · 2 baths · Up to 5 guests</div>
-          <div class="stay-price">From $420 / night</div>
+          <h3 class="stay-name">Four-bedroom villa</h3>
+          <p class="stay-meta">4 bedrooms</p>
+          <button type="button" class="stay-btn" onclick="handleBarBook()">Check dates and prices</button>
         </div>
       </div>
     </div>
+    <p class="stays-note">Room photos show Monte Rocella, also managed by Del Mar Boutique, as a reference. Layouts, furniture and views at Cabo Costa will differ.</p>
 
     <!-- TEMPORARY: this tour shows Monte Rocella. Swap image, copy and link when the Cabo Costa tour exists. -->
     <div class="tour" id="tour">
@@ -902,10 +908,10 @@
     'Open menu':'Abrir menú','Close menu':'Cerrar menú',
     'Our Stays':'Nuestras estancias','Curated for Every Escape':'Pensadas para cada escapada',
     'Each residence at Cabo Costa is designed for comfort, privacy, and views of the Sea of Cortez and El Arco from select residences.':'Cada residencia de Cabo Costa está pensada para el confort y la privacidad, con vistas al Mar de Cortés y a El Arco desde residencias selectas.',
-    'Studio':'Estudio','1BR':'1 Rec.','2BR':'2 Rec.',
-    'Studio Suite':'Suite Estudio','One-Bedroom Residence':'Residencia de una recámara','Two-Bedroom Penthouse':'Penthouse de dos recámaras',
-    '1 bed · 1 bath · Up to 2 guests':'1 cama · 1 baño · Hasta 2 huéspedes','1 bed · 1.5 baths · Up to 3 guests':'1 cama · 1.5 baños · Hasta 3 huéspedes','2 beds · 2 baths · Up to 5 guests':'2 camas · 2 baños · Hasta 5 huéspedes',
-    'From $180 / night':'Desde $180 USD / noche','From $250 / night':'Desde $250 USD / noche','From $420 / night':'Desde $420 USD / noche',
+    'Reference photo: Monte Rocella':'Foto de referencia: Monte Rocella','Check dates and prices':'Ver fechas y precios',
+    'Two-bedroom condo':'Condominio de dos recámaras','Corner penthouse':'Penthouse de esquina','Four-bedroom villa':'Villa de cuatro recámaras',
+    '2 bedrooms':'2 recámaras','2 bedrooms, terrace and private rooftop':'2 recámaras, terraza y rooftop privado','4 bedrooms':'4 recámaras',
+    'Room photos show Monte Rocella, also managed by Del Mar Boutique, as a reference. Layouts, furniture and views at Cabo Costa will differ.':'Las fotos de interiores son de Monte Rocella, también administrado por Del Mar Boutique, y sirven como referencia. La distribución, los muebles y las vistas en Cabo Costa serán distintos.',
     'Managed by Del Mar Boutique':'Administrado por Del Mar Boutique',
     'Best Pro Host, Mexico':'Mejor Pro Host de México','Airbnb, 2019':'Airbnb, 2019',
     '1 of 50 recommended hosts globally':'1 de 50 anfitriones recomendados a nivel mundial','AirDNA':'AirDNA',
