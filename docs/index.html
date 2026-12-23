@@ -107,6 +107,11 @@
 
   /* Cinematic media layer (animated scene + optional video) */
   .hero-media { position: absolute; inset: 0; overflow: hidden; z-index: 0; }
+  .hero-photo { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 60%; animation: photozoom 40s ease-in-out infinite alternate; }
+  @keyframes photozoom { from { transform: scale(1); } to { transform: scale(1.06); } }
+  @media (prefers-reduced-motion: reduce) { .hero-photo { animation: none; } }
+  /* The animated SVG scene is kept as a fallback but hidden while the real photo is used */
+  .hero-scene, .waves { display: none; }
   .hero-scene { position: absolute; inset: -3%; will-change: transform; }
   .scene-svg { position: absolute; inset: 0; width: 100%; height: 100%; display: block; transform-origin: 76% 68%; animation: kenburns 45s ease-in-out infinite alternate; }
   @keyframes kenburns { from { transform: scale(1); } to { transform: scale(1.08); } }
@@ -342,6 +347,8 @@
   <div class="hero-media" aria-hidden="true">
     <!-- Optional real footage: drop a file named hero.mp4 next to index.html and it fades in over the animated scene -->
     <video class="hero-video" id="hero-video" autoplay muted loop playsinline preload="auto"><source src="hero.mp4" type="video/mp4" /></video>
+
+    <img class="hero-photo" src="hero.jpg" alt="" fetchpriority="high" decoding="async" />
 
     <div class="hero-scene" id="hero-scene">
       <svg class="scene-svg" id="scene-svg" viewBox="0 0 1920 1080" preserveAspectRatio="xMaxYMax slice" xmlns="http://www.w3.org/2000/svg">
