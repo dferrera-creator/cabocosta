@@ -69,10 +69,11 @@
     -webkit-backdrop-filter: blur(12px);
   }
   .header-inner { display: flex; align-items: center; height: var(--header-height); }
-  .logo { font-family: var(--font-display); font-size: 1.25rem; letter-spacing: 0.06em; color: #fff; margin-right: auto; transition: color var(--duration-base); }
+  .logo { font-family: var(--font-display); font-size: 1.25rem; letter-spacing: 0.06em; color: #fff; margin-right: auto; white-space: nowrap; transition: color var(--duration-base); }
   header.scrolled .logo { color: var(--fg); }
   nav.desktop { display: none; align-items: center; gap: 2rem; margin-right: 2rem; }
-  @media(min-width:768px){ nav.desktop { display: flex; } }
+  @media(min-width:1024px){ nav.desktop { display: flex; } }
+  @media(max-width:1199px){ nav.desktop { gap: 1.25rem; margin-right: 1.25rem; } }
   nav.desktop a { font-size: 0.875rem; letter-spacing: 0.04em; color: rgba(255,255,255,0.85); transition: color 200ms; }
   nav.desktop a:hover { color: var(--accent); }
   header.scrolled nav.desktop a { color: var(--fg); }
@@ -92,7 +93,7 @@
   @media(min-width:768px){ .cta-desktop { display: inline-flex; } }
   .hamburger { display: flex; align-items: center; color: #fff; background: none; border: none; cursor: pointer; margin-left: 0.75rem; padding: 4px; }
   header.scrolled .hamburger { color: var(--fg); }
-  @media(min-width:768px){ .hamburger { display: none; } }
+  @media(min-width:1024px){ .hamburger { display: none; } }
   .mobile-nav { display: none; border-top: 1px solid var(--border); background: var(--bg); padding: 1.5rem 0; }
   .mobile-nav.open { display: block; }
   .mobile-nav .container { display: flex; flex-direction: column; gap: 1rem; }
@@ -271,6 +272,22 @@
   .tour [hidden] { display: none; }
   @media (max-width: 640px) { .tour-stage { aspect-ratio: 3/4; } }
 
+  /* Experiences */
+  .exp { background: #0B2F4A; color: #F5F0E8; }
+  .exp-photo { position: relative; min-height: clamp(26rem,52vw,44rem); display: flex; align-items: flex-start; background: #0B2F4A url(el-arco.jpg) 60% 50% / cover no-repeat; }
+  .exp-photo::before { content: ''; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(8,28,52,0.72), rgba(8,28,52,0) 62%); }
+  .exp-photo .container { position: relative; padding-top: clamp(3rem,6vw,5rem); }
+  .exp-title { font-size: clamp(2.25rem,5vw,3.75rem); line-height: 1.08; max-width: 14em; margin-bottom: 0.75rem; }
+  .exp-lead { font-size: 1.0625rem; max-width: 32rem; }
+  .exp-list { list-style: none; display: grid; grid-template-columns: repeat(3,1fr); gap: 2.5rem; padding-top: 3rem; }
+  .exp-list h3 { font-size: 1.625rem; margin-bottom: 0.375rem; color: var(--color-sand-light); }
+  .exp-list p { color: rgba(245,240,232,0.86); max-width: 24rem; }
+  .exp-foot { display: flex; flex-wrap: wrap; align-items: center; gap: 1.25rem 2rem; padding-block: 2.25rem 3.5rem; }
+  .exp-foot p { font-size: 0.9375rem; max-width: 34rem; color: rgba(245,240,232,0.86); }
+  .exp-credit { position: absolute; right: 0.75rem; bottom: 0.5rem; font-size: 0.75rem; color: #fff; text-shadow: 0 0 4px #000, 0 0 2px #000; }
+  .exp-credit a { color: inherit; text-decoration: underline; }
+  @media (max-width: 800px) { .exp-list { grid-template-columns: 1fr; gap: 1.75rem; padding-top: 2.25rem; } }
+
   /* Book direct */
   .direct { background: var(--surface); }
   .direct-inner { display: grid; grid-template-columns: 5fr 6fr; gap: 2.5rem 4.5rem; align-items: center; }
@@ -386,6 +403,7 @@
 
     <nav class="desktop" aria-label="Main navigation">
       <a href="#stays">Stays</a>
+      <a href="#experiences">Experiences</a>
       <a href="#amenities">Amenities</a>
       <a href="#location">Location</a>
       <a href="blog/">Blog</a>
@@ -406,6 +424,7 @@
   <div class="mobile-nav" id="mobile-nav">
     <div class="container">
       <a href="#stays" class="mobile-link">Stays</a>
+      <a href="#experiences" class="mobile-link">Experiences</a>
       <a href="#amenities" class="mobile-link">Amenities</a>
       <a href="#location" class="mobile-link">Location</a>
       <a href="#book-direct" class="mobile-link">Why book direct</a>
@@ -584,6 +603,28 @@
         <button type="button" id="tour-guide-open" hidden>Show the guide</button>
         <a href="https://kuula.co/share/collection/7dVN6?logo=-1&amp;info=0&amp;fs=1&amp;vr=1&amp;zoom=1&amp;theme=000000ff&amp;thumbs=1&amp;keys=0" target="_blank" rel="noopener">Open the tour in a new tab</a>
       </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── Experiences (add operators, prices and minimum ages once confirmed) ── -->
+<section id="experiences" class="exp">
+  <div class="exp-photo">
+    <div class="container">
+      <h2 class="exp-title">Beyond your stay</h2>
+      <p class="exp-lead">Pair your home at Cabo Costa with a day on the water or in the saddle.</p>
+    </div>
+    <p class="exp-credit"><span>Photo:</span> <a href="https://commons.wikimedia.org/wiki/File:El_Arco,_Cabo_San_Lucas,_Baja_California_Sur_(16638939645).jpg" target="_blank" rel="noopener">Rodolfo Alamilla</a>, <a href="https://creativecommons.org/licenses/by-sa/2.0/" target="_blank" rel="license noopener">CC BY-SA 2.0</a></p>
+  </div>
+  <div class="container">
+    <ul class="exp-list" role="list">
+      <li><h3>Yacht to the Arch</h3><p>See El Arco up close, where the Pacific meets the Sea of Cortez. You can only reach it by boat.</p></li>
+      <li><h3>Camel riding</h3><p>See the Baja landscape from a camel’s back, with a guide leading the way.</p></li>
+      <li><h3>Snorkeling</h3><p>Swim among tropical fish in the bays of Santa María and Chileno.</p></li>
+    </ul>
+    <div class="exp-foot">
+      <button type="button" class="btn btn-primary btn-md" onclick="handleBarBook()">Check dates and prices</button>
+      <p>Book your stay first, then tell us what you’d like to do. Experiences are run by local operators and priced separately.</p>
     </div>
   </div>
 </section>
@@ -820,6 +861,7 @@
         <p class="footer-col-label">Quick Links</p>
         <ul class="footer-links">
           <li><a href="#stays">Stays</a></li>
+          <li><a href="#experiences">Experiences</a></li>
           <li><a href="#amenities">Amenities</a></li>
           <li><a href="#location">Location</a></li>
           <li><a href="#book-direct">Why book direct</a></li>
@@ -1015,6 +1057,17 @@
     'Start exploring':'Empezar a explorar',
     'Show the guide':'Ver la guía',
     'Open the tour in a new tab':'Abrir el recorrido en otra pestaña',
+    'Experiences':'Experiencias',
+    'Beyond your stay':'Más allá de tu estancia',
+    'Pair your home at Cabo Costa with a day on the water or in the saddle.':'Complementa tu estancia en Cabo Costa con un día en el mar o un paseo en camello.',
+    'Photo:':'Foto:',
+    'Yacht to the Arch':'Yate a El Arco',
+    'See El Arco up close, where the Pacific meets the Sea of Cortez. You can only reach it by boat.':'Conoce El Arco de cerca, donde el Pacífico se une con el Mar de Cortés. Solo se llega en barco.',
+    'Camel riding':'Paseo en camello',
+    'See the Baja landscape from a camel’s back, with a guide leading the way.':'Recorre el paisaje de Baja a lomo de camello, siempre con un guía.',
+    'Snorkeling':'Esnórquel',
+    'Swim among tropical fish in the bays of Santa María and Chileno.':'Nada entre peces tropicales en las bahías de Santa María y Chileno.',
+    'Book your stay first, then tell us what you’d like to do. Experiences are run by local operators and priced separately.':'Reserva primero tu estancia y luego cuéntanos qué te gustaría hacer. Las experiencias las ofrecen operadores locales y se cobran por separado.',
     'Why book direct':'Por qué reservar directo',
     'Book here and you deal with Del Mar Boutique, the team that looks after your stay.':'Al reservar aquí tratas con Del Mar Boutique, el equipo que cuida tu estancia.',
     'No platform service fee':'Sin cargo por servicio de plataforma',
